@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ULTIMATE FOOTBALL MANAGER 2026/27</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ INTRO: ISI NAMA & PILIH KLUB ============ -->
+    <div id="intro-screen" class="intro-screen">
+      <div class="intro-inner">
+        <div class="intro-brand">
+          <div class="ufm-crest big">⚽</div>
+          <div class="ufm-title big">
+            <span>ULTIMATE</span>
+            <strong>FOOTBALL</strong>
+            <em>MANAGER</em>
+          </div>
+        </div>
+
+        <div id="intro-step-1">
+          <h2 class="intro-h">Mulai Karier Baru</h2>
+          <p class="intro-p">Masukkan nama manajer atau pemain dan pilih mode permainan.</p>
+          <label id="intro-name-label" class="intro-label">Nama Manajer</label>
+          <input id="input-manager-name" class="ufm-input intro-input" maxlength="22" placeholder="cth: Ruben Amorim" autocomplete="off" />
+          <label class="intro-label">Mode Permainan</label>
+          <div id="intro-mode" class="intro-modes"></div>
+          <button id="btn-intro-next" class="ufm-btn ufm-btn-green intro-next">Lanjut: Pilih Klub ➔</button>
+          <button id="btn-intro-continue" class="ufm-btn ufm-btn-slate intro-continue hidden">↩ Lanjutkan Karier Tersimpan</button>
+          <button id="btn-star-continue" class="ufm-btn ufm-btn-slate intro-continue hidden">Lanjutkan Be a Star</button>
+          <button id="btn-intro-cancel" class="ufm-btn ufm-btn-slate intro-continue hidden">✕ Batal</button>
+        </div>
+
+        <div id="intro-step-2" class="hidden">
+          <h2 class="intro-h">Pilih Klub</h2>
+          <p class="intro-p" id="intro-club-hint">Pilih liga lalu ketuk klub yang akan kamu tangani.</p>
+          <select id="intro-league" class="ufm-input intro-input"></select>
+          <label class="intro-label" for="intro-tier">Kasta Kompetisi</label>
+          <select id="intro-tier" class="ufm-input intro-input">
+            <option value="1">Kasta 1 · Divisi utama</option>
+            <option value="2">Kasta 2 · Divisi kedua</option>
+          </select>
+          <div id="intro-tycoon-fields" class="intro-tycoon-fields hidden">
+            <label class="intro-label" for="input-tycoon-club-name">Nama Klub Baru</label>
+            <input id="input-tycoon-club-name" class="ufm-input intro-input" maxlength="28" placeholder="Contoh: Garuda City FC" autocomplete="off" />
+            <div class="tycoon-start-info">
+              <strong>Modal awal: €50 juta</strong>
+              <span>Skuad kosong · Anggaran gaji €1,5 juta/minggu · Pilih liga dan kasta tujuan.</span>
+            </div>
+          </div>
+          <div id="intro-clubs" class="intro-clubs"></div>
+          <div class="intro-actions">
+            <button id="btn-intro-back" class="ufm-btn ufm-btn-slate">← Kembali</button>
+            <button id="btn-intro-start" class="ufm-btn ufm-btn-green" disabled>Mulai Karier</button>
+          </div>
+        </div>
+        <div id="intro-step-star" class="hidden">
+          <h2 class="intro-h">Tentukan Asal Cerita</h2>
+          <p class="intro-p">Kamu berusia 17 tahun. Pilih latar, liga, posisi, lalu satu dari tiga klub sungguhan yang tersedia di database.</p>
+          <div class="star-origin-picker">
+            <button type="button" class="star-origin-option active" data-star-origin="ZERO"><span class="star-origin-icon">🛤️</span><strong>Berjuang dari Nol</strong><small>Kasta 2 · tanpa gaji · kerja sampingan membiayai perjalanan.</small></button>
+            <button type="button" class="star-origin-option" data-star-origin="SSB"><span class="star-origin-icon">🎓</span><strong>Alumni SSB</strong><small>Kasta 2 · tanpa pekerjaan · tantangan akademi menuntut konsistensi.</small></button>
+            <button type="button" class="star-origin-option" data-star-origin="LEGACY"><span class="star-origin-icon">🌟</span><strong>Keturunan Pemain Ternama</strong><small>Langsung ke kasta 1 · tanpa pekerjaan · tekanan publik sangat tinggi.</small></button>
+          </div>
+          <label class="intro-label" for="star-league">Liga tempat memulai</label>
+          <select id="star-league" class="ufm-input intro-input"></select>
+          <label class="intro-label" for="star-position">Posisi pemain</label>
+          <select id="star-position" class="ufm-input intro-input"><option value="GK">GK · Penjaga gawang</option><option value="CB">CB · Bek tengah</option><option value="FB">FB · Bek sayap</option><option value="M">M · Gelandang</option><option value="F">F · Penyerang</option></select>
+          <label class="intro-label">Pilih satu dari tiga tawaran klub</label>
+          <div id="star-club-choices" class="star-club-choices"></div>
+          <div class="intro-actions"><button id="btn-star-back" class="ufm-btn ufm-btn-slate">Kembali</button><button id="btn-star-start" class="ufm-btn ufm-btn-green" disabled>Gabung Klub</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP HEADER -->
+    <header class="ufm-topbar">
+      <div class="ufm-logo-group" id="btn-logo-home">
+        <div class="ufm-crest">⚽</div>
+        <div class="ufm-title">
+          <span>ULTIMATE</span>
+          <strong>FOOTBALL</strong>
+          <em>MANAGER</em>
+        </div>
+      </div>
+      <div class="ufm-currencies">
+        <div class="fin-card kas" title="Kas klub">
+          <span class="fin-ico">🪙</span>
+          <div class="fin-txt"><span class="fin-label">KAS</span><strong id="ui-budget-text">€0M</strong></div>
+        </div>
+        <div class="fin-card wage" title="Total gaji pemain per pekan">
+          <span class="fin-ico">💵</span>
+          <div class="fin-txt"><span class="fin-label">GAJI / PEKAN</span><strong id="ui-wage-text">€0K</strong></div>
+        </div>
+        <button id="btn-sfx-toggle" class="settings-btn" title="Suara">🔊</button>
+      </div>
+    </header>
+
+    <!-- CLUB STATUS SUB-BAR -->
+    <div class="ufm-club-bar">
+      <div class="club-bar-item" id="btn-change-club" style="cursor:pointer" title="Klik untuk ganti klub">
+        <img id="bar-club-logo" class="bar-logo" alt="Club" />
+        <div>
+          <div class="bar-club-name" id="bar-club-name">-</div>
+          <div class="bar-manager-name">👤 <span id="bar-manager">-</span></div>
+        </div>
+      </div>
+      <div class="club-bar-divider"></div>
+      <div class="club-bar-item">
+        <img id="bar-league-logo" class="bar-logo bar-league-logo" alt="Liga" />
+        <div class="bar-meta-text" id="bar-league-name">Premier<br>League</div>
+      </div>
+      <div class="club-bar-divider"></div>
+      <div class="club-bar-item">
+        <span class="bar-icon">🏆</span>
+        <div class="bar-meta-text">Posisi:<br><strong id="bar-rank">1st</strong></div>
+      </div>
+    </div>
+
+    <main class="ufm-viewport">
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-screen active">
+        <div class="hero-banner">
+          <div class="hero-left">
+            <h2>PLAN. MANAGE. WIN.</h2>
+            <p id="hero-sub">Build your football empire from the touchline!</p>
+          </div>
+          <div class="hero-board-3d">
+            <div class="board-grid">
+              <span>👕</span><span>👕</span><span>👕</span>
+              <span>👕</span><span>👕</span><span>👕</span>
+              <span>👕</span><span>👕</span><span>👕</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-banners">
+          <div class="mode-banner new-banner" id="btn-new-game" role="button" tabindex="0">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img" focusable="false">
+                <path d="M24 5v38M5 24h38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="mode-info">
+              <h3>NEW GAME</h3>
+              <p>Mulai karier baru.<br>Pilih mode Classic / Arcade &amp; klubmu!</p>
+            </div>
+            <div class="mode-arrow">❯</div>
+          </div>
+          <div class="mode-banner play-banner" id="btn-play-game" role="button" tabindex="0">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img" focusable="false">
+                <path d="M17 10.5c0-1.6 1.8-2.6 3.2-1.7l19 13.2a2.4 2.4 0 0 1 0 4L20.2 37.2c-1.4 1-3.2 0-3.2-1.7z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="mode-info">
+              <h3>PLAY GAME</h3>
+              <p>Lanjutkan karier.<br>Langsung atur taktik &amp; main!</p>
+            </div>
+            <div class="mode-arrow">❯</div>
+          </div>
+        </div>
+
+        <div class="home-widgets">
+          <div class="widget-card" id="widget-next-match">
+            <div class="widget-title">📅 <em>NEXT MATCH</em></div>
+            <div class="next-match-teams">
+              <img id="nm-home-logo" class="nm-logo" alt="Home" />
+              <span class="nm-vs">VS</span>
+              <img id="nm-away-logo" class="nm-logo" alt="Away" />
+            </div>
+            <div class="nm-meta" id="nm-comp-text">Premier League • Matchday 1</div>
+            <div class="nm-sub" id="nm-names-text">-</div>
+          </div>
+
+          <div class="widget-card" id="widget-standings-mini">
+            <div class="widget-title">🏆 <em>LEAGUE STANDINGS</em></div>
+            <div id="mini-table-body" class="mini-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TACTICS & LINE-UP -->
+      <section id="tab-tactics" class="tab-screen lineup-theme">
+        <div class="tac-selectors">
+          <button class="tac-back" id="btn-lineup-back" aria-label="Kembali"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <label class="tac-card" id="box-formation">
+            <span class="tac-ico"><svg class="tac-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/><path d="M8 3v3h8V3M8 21v-3h8v3"/></svg></span>
+            <span class="tac-txt"><small>Formasi</small><strong id="val-formation">4-3-3</strong></span>
+            <svg class="tac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+            <select id="formation-select" aria-label="Pilih formasi"></select>
+          </label>
+          <button class="tac-card" id="box-presion" type="button">
+            <span class="tac-ico"><svg class="tac-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/></svg></span>
+            <span class="tac-txt"><small>Presion</small><strong id="val-presion">Soft</strong></span>
+          </button>
+          <button class="tac-card" id="box-captain" type="button">
+            <span class="tac-ico"><svg class="tac-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a3.6 3.6 0 1 0 0 5.6"/></svg></span>
+            <span class="tac-txt"><small>Kapten</small><strong id="val-captain">-</strong></span>
+          </button>
+        </div>
+
+        <div id="lineup-pitch" class="lineup-pitch">
+          <svg class="lp-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="8.00,0.00 92.00,0.00 92.80,10.00 7.20,10.00" fill="#1f9a47"/><polygon points="7.20,10.00 92.80,10.00 93.60,20.00 6.40,20.00" fill="#27ad54"/><polygon points="6.40,20.00 93.60,20.00 94.40,30.00 5.60,30.00" fill="#1f9a47"/><polygon points="5.60,30.00 94.40,30.00 95.20,40.00 4.80,40.00" fill="#27ad54"/><polygon points="4.80,40.00 95.20,40.00 96.00,50.00 4.00,50.00" fill="#1f9a47"/><polygon points="4.00,50.00 96.00,50.00 96.80,60.00 3.20,60.00" fill="#27ad54"/><polygon points="3.20,60.00 96.80,60.00 97.60,70.00 2.40,70.00" fill="#1f9a47"/><polygon points="2.40,70.00 97.60,70.00 98.40,80.00 1.60,80.00" fill="#27ad54"/><polygon points="1.60,80.00 98.40,80.00 99.20,90.00 0.80,90.00" fill="#1f9a47"/><polygon points="0.80,90.00 99.20,90.00 100.00,100.00 0.00,100.00" fill="#27ad54"/><defs><linearGradient id="turfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs><polygon points="8.00,0.00 92.00,0.00 100.00,100.00 0.00,100.00" fill="url(#turfShade)"/><polygon points="8.00,0.00 92.00,0.00 100.00,100.00 0.00,100.00" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="4.00" y1="50" x2="96.00" y2="50" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="50" rx="14" ry="9.5" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke"/><circle cx="50" cy="50" r=".9" fill="rgba(255,255,255,.9)"/><polygon points="28.16,0.00 71.84,0.00 72.46,15.00 27.54,15.00" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><polygon points="39.92,0.00 60.08,0.00 60.19,5.50 39.81,5.50" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><polygon points="24.62,85.00 75.38,85.00 76.00,100.00 24.00,100.00" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><polygon points="38.11,94.50 61.89,94.50 62.00,100.00 38.00,100.00" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M41.36 15 Q50 23 58.64 15" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke"/><path d="M40.24 85 Q50 77 59.76 85" fill="none" stroke="rgba(255,255,255,.78)" stroke-width=".7" vector-effect="non-scaling-stroke"/></svg>
+          <div id="pitch-nodes-layer"></div>
+        </div>
+
+        <div class="subs-panel">
+          <div class="subs-head">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.3.9 4 3.2 4 6.7"/></svg><span id="subs-title">Bangku</span>
+            <span class="subs-spacer"></span>
+            <div class="tac-rating" id="box-rating" title="Rating XI"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><strong id="val-rating">-</strong><small>XI</small></div>
+            <button id="btn-auto-pick" class="btn-auto-xi" type="button" title="Susun XI terbaik"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Auto XI</span></button>
+            <span id="rest-info" class="rest-info"></span>
+          </div>
+          <div id="subs-grid" class="subs-grid"></div>
+        </div>
+
+        <div class="lineup-footer">
+          <div class="round-preview-box">
+            <div class="round-title" id="lp-round-title">Round 1</div>
+            <div class="odds-line" id="lp-odds"></div>
+            <div class="round-clubs">
+              <strong id="lp-home-ovr">84</strong>
+              <img id="lp-home-logo" class="lp-mini-logo" alt="H" />
+              <span class="lp-vs-badge">VS</span>
+              <img id="lp-away-logo" class="lp-mini-logo" alt="A" />
+              <strong id="lp-away-ovr">82</strong>
+            </div>
+          </div>
+          <button id="btn-lineup-play" class="btn-play-match">
+            <span class="shoe-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg></span>
+            <span>Play match</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: SQUAD -->
+      <section id="tab-squad" class="tab-screen">
+        <div class="panel-box squad-head">
+          <div class="squad-head-top">
+            <h3>👥 Tim Saya</h3>
+            <button id="btn-squad-to-lineup" class="ufm-btn ufm-btn-blue">📋 Atur Formasi</button>
+          </div>
+          <div id="squad-summary" class="squad-summary"></div>
+          <div id="squad-filter" class="chip-row"></div>
+        </div>
+        <div id="squad-list" class="squad-list"></div>
+      </section>
+
+      <!-- TAB 3: LIVE MATCH -->
+      <section id="tab-match" class="tab-screen" data-phase="pre">
+        <div class="mh-hud">
+          <button id="btn-match-back" class="hud-btn back" type="button" aria-label="Kembali ke susunan pemain"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="btn-pause" class="hud-btn pause" type="button" aria-label="Jeda"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg></button>
+          <div class="hud-center">
+            <span id="radar-clock" class="hud-clock">00:00</span>
+            <div id="match-header" class="hud-teams"></div>
+            <div class="hud-progress"><i id="hud-progress-fill"></i></div>
+            <div id="match-odds" class="odds-line big"></div>
+          </div>
+          <button id="btn-speed-top" class="hud-speed" type="button" aria-label="Kecepatan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5v14l9-7zM12 5v14l9-7z" fill="currentColor"/></svg><span id="hud-speed-txt">×1</span></button>
+        </div>
+
+        <div class="match-strip">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span id="match-week-label">Liga</span>
+          <span id="radar-badge" class="radar-badge hidden"><i></i>LIVE</span>
+        </div>
+
+        <div class="pitch-wrap" id="radar-container">
+          <canvas id="match-radar-canvas"></canvas>
+          <div id="goal-flash" class="goal-flash hidden">GOAL!</div>
+          <div id="radar-ft" class="radar-ft hidden">
+            <div class="ft-score" id="ft-score">0 - 0</div>
+            <div class="ft-label">FULL TIME</div>
+          </div>
+        </div>
+
+        <div class="comm-panel">
+          <div class="comm-head">
+            <div class="comm-tab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span id="comm-title">Komentar Langsung</span></div>
+            <div class="comm-switch" id="comm-switch">
+              <button type="button" data-comm="feed" class="active">Komentar</button>
+              <button type="button" data-comm="stats">Statistik</button>
+            </div>
+          </div>
+          <div id="match-feed" class="match-feed"></div>
+          <div id="match-stats-wrap" class="comm-stats hidden">
+            <div class="possession-bar">
+              <div class="pb-side pb-home" id="pb-home">50%</div>
+              <div class="pb-track"><div class="pb-fill" id="pb-fill"></div></div>
+              <div class="pb-side pb-away" id="pb-away">50%</div>
+            </div>
+            <div id="match-stats" class="match-stats"></div>
+          </div>
+        </div>
+
+        <div class="match-actions">
+          <div class="ma-pre">
+            <button id="btn-play-live" class="ma-btn primary wide" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></svg><span>Kick-Off Live</span></button>
+          </div>
+          <div class="ma-live">
+            <button id="btn-m-tactics" class="ma-btn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500h3M14.500 14.500h3"/></svg><span>Tactics &amp; Subs</span></button>
+            <button id="btn-speed" class="ma-btn ma-speed" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="ms-txt"><small>Speed</small><b id="speed-val">×1 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></b></span></button>
+          </div>
+          <div class="ma-post">
+            <button id="btn-next-week" class="ma-btn primary wide" type="button"><span>Lanjut</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COMPETITIONS -->
+      <section id="tab-competitions" class="tab-screen">
+        <div class="panel-box">
+          <h3 id="table-title" style="margin-bottom:10px">Klasemen Kompetisi</h3>
+          <p id="cup-info" class="cup-info">Kasta 1 · Piala domestik</p>
+          <div id="competition-tabs" class="competition-tabs" aria-label="Pilih kompetisi"></div>
+          <div id="standings-wrap" style="overflow-x:auto">
+            <table class="ufm-table" id="standings-table">
+              <thead>
+                <tr><th>#</th><th>Klub</th><th>M</th><th>W</th><th>D</th><th>L</th><th>GM</th><th>GK</th><th>SG</th><th>Pts</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="tournament-bracket" class="tournament-bracket" hidden></div>
+        </div>
+        <div class="panel-box" style="margin-top:12px">
+          <h3 style="margin-bottom:8px">📋 Hasil Pertandinganmu</h3>
+          <div id="results-list" class="results-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CLUB / TRANSFER -->
+      <section id="tab-club" class="tab-screen">
+        <div class="panel-box" style="margin-bottom:12px">
+          <h3>🔄 Bursa Transfer Pemain</h3>
+          <div style="display:flex;gap:8px;margin:10px 0">
+            <input id="input-search-player" class="ufm-input" placeholder="Cari pemain (cth: Yamal, Haaland, Bellingham...)" />
+            <button id="btn-search-online" class="ufm-btn ufm-btn-green">Cari</button>
+          </div>
+          <div id="transfer-results" class="transfer-grid"></div>
+        </div>
+        <div id="finance-content" class="panel-box"></div>
+      </section>
+
+      <!-- TAB 6: PROFIL MANAGER -->
+      <section id="tab-profile" class="tab-screen">
+        <div class="profile-hero panel-box">
+          <div class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" focusable="false">
+              <circle cx="24" cy="15" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M7 42c1.8-9 7.8-13.5 17-13.5S39.2 33 41 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="profile-hero-copy">
+            <span class="profile-eyebrow">MANAGER PROFILE</span>
+            <h3 id="profile-manager-name">Manager</h3>
+            <p id="profile-meta">Klub · Liga · Musim</p>
+          </div>
+          <div class="profile-record"><strong id="profile-trophy-total">0</strong><span>TROFI</span></div>
+        </div>
+        <div class="profile-switcher" id="profile-switcher">
+          <button type="button" data-profile-view="lifestyle">Gaya Hidup</button>
+          <button type="button" class="active" data-profile-view="trophies">🏆 Trofi</button>
+          <button type="button" data-profile-view="messages">✉ Pesan <span id="profile-unread-inline"></span></button>
+          <button type="button" data-profile-view="redeem">🎁 Redeem</button>
+          <button type="button" data-profile-view="tycoon" id="profile-tycoon-tab" class="hidden">🏙 Tycoon</button>
+        </div>
+        <div id="profile-lifestyle-panel" class="profile-panel hidden"></div>
+        <div id="profile-trophies-panel" class="profile-panel"></div>
+        <div id="profile-messages-panel" class="profile-panel hidden"></div>
+        <div id="profile-redeem-panel" class="profile-panel hidden"></div>
+        <div id="profile-tycoon-panel" class="profile-panel hidden"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="ufm-bottom-nav">
+      <button class="nav-item active" data-tab="tab-home"><span class="nav-ico" data-icon="home"></span><span class="nav-lbl">Home</span></button>
+      <button class="nav-item" data-tab="tab-club"><span class="nav-ico" data-icon="club"></span><span class="nav-lbl">Club</span></button>
+      <button class="nav-item" data-tab="tab-squad"><span class="nav-ico" data-icon="squad"></span><span class="nav-lbl">Squad</span></button>
+      <button class="nav-item" data-tab="tab-tactics"><span class="nav-ico" data-icon="tactics"></span><span class="nav-lbl">Tactics</span></button>
+      <button class="nav-item" data-tab="tab-competitions"><span class="nav-ico" data-icon="trophy"></span><span class="nav-lbl">Kompetisi</span></button>
+      <button class="nav-item profile-nav-item" data-tab="tab-profile">
+        <span class="nav-ico" data-icon="profile"></span>
+        <span class="nav-lbl">Profil</span><span id="profile-nav-badge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- MODAL: FOKUS LATIHAN & DETAIL PEMAIN -->
+    <div id="focus-modal" class="modal-backdrop hidden">
+      <div class="modal-card focus-card">
+        <h3 id="focus-title">Pemain</h3>
+        <p id="focus-sub" class="focus-sub"></p>
+        <div id="focus-attrs" class="focus-attrs"></div>
+        <div class="fh-title">Fokus latihan (1 aktif)</div>
+        <div id="focus-options" class="focus-options"></div>
+        <button id="focus-all" class="ufm-btn ufm-btn-slate" type="button">Terapkan ke semua posisi ini</button>
+        <button id="focus-scout" class="ufm-btn ufm-btn-slate" type="button" style="margin-top:6px">Scout potensi</button>
+        <div id="focus-history" class="focus-history"></div>
+        <div class="confirm-actions" style="margin-top:10px">
+          <button id="focus-close" class="ufm-btn ufm-btn-green" type="button">Selesai</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LAPORAN PERKEMBANGAN PEMAIN -->
+    <div id="life-modal" class="modal-backdrop hidden">
+      <div class="modal-card focus-card">
+        <h3 id="life-title">Laporan Pemain</h3>
+        <div id="life-tabs" class="season-summary-tabs"></div>
+        <div id="life-body" class="life-body"></div>
+        <div class="confirm-actions" style="margin-top:10px">
+          <button id="life-close" class="ufm-btn ufm-btn-green" type="button">Lanjut</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: UCL TAKEOVER -->
+    <div id="takeover-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3>⭐ UCL TAKEOVER</h3>
+        <p id="takeover-subtitle" style="color:#cbd5e1;font-size:12.5px;margin:6px 0 12px"></p>
+        <div id="takeover-choices" class="takeover-grid"></div>
+        <button id="takeover-skip" class="ufm-btn ufm-btn-slate" style="margin-top:12px;width:100%">Lewati</button>
+      </div>
+    </div>
+
+    <!-- MODAL: AKHIR MUSIM -->
+    <div id="season-modal" class="modal-backdrop hidden">
+      <div class="modal-card season-card">
+        <div id="season-icon" class="season-icon">🏆</div>
+        <h3 id="season-title">Musim Selesai</h3>
+        <p id="season-text"></p>
+        <div id="season-summary-tabs" class="season-summary-tabs"></div>
+        <div id="season-table" class="season-table"></div>
+        <div class="confirm-actions" style="margin-top:14px">
+          <button id="season-new" class="ufm-btn ufm-btn-green">Mulai Musim Baru ➔</button>
+          <button id="season-change" class="ufm-btn ufm-btn-slate">Ganti Klub</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KONFIRMASI -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+      <div class="modal-card confirm-card">
+        <h3 id="confirm-title">Konfirmasi</h3>
+        <p id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button id="confirm-cancel" class="ufm-btn ufm-btn-slate">Batal</button>
+          <button id="confirm-ok" class="ufm-btn ufm-btn-green">Ya</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <section id="star-career" class="star-career hidden" aria-live="polite"></section>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
